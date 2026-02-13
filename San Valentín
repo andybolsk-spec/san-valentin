@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi cachetoncita 💗</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9ecb,#ff5fa2);
+  font-family:Arial;
+  overflow:hidden;
+  text-align:center;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:25px;
+  width:320px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  color:#ff3b8d;
+}
+
+.slider{
+  width:250px;
+  height:250px;
+  margin:auto;
+  overflow:hidden;
+  border-radius:20px;
+}
+
+.slider img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  margin:8px;
+  cursor:pointer;
+}
+
+#si{ background:#ff3b8d; color:white; }
+#no{ background:#ffd6e8; position:absolute; }
+
+.corazon{
+  position:absolute;
+  animation:flotar 5s linear infinite;
+}
+
+@keyframes flotar{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-800px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>Mi cachetoncita 💗</h2>
+<p>más vale tarde que nunca bby…</p>
+
+<div class="slider">
+<img id="foto">
+</div>
+
+<h3>¿Quieres ser mi San Valentín?</h3>
+
+<button id="si" onclick="aceptar()">TII 💗</button>
+<button id="no">NO 😓</button>
+</div>
+
+<script>
+/* 👉 PEGA AQUÍ TUS FOTOS */
+const fotos = [
+  IMG-20250915-WA0215
+  IMG-20250917-WA0015
+  IMG-20250727-WA0194
+];
+
+let i=0;
+const img=document.getElementById("foto");
+img.src=fotos[0];
+
+setInterval(()=>{
+  i=(i+1)%fotos.length;
+  img.src=fotos[i];
+},2000);
+
+const noBtn=document.getElementById("no");
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.left=Math.random()*80+"vw";
+  noBtn.style.top=Math.random()*80+"vh";
+});
+
+function aceptar(){
+  document.body.innerHTML=
+  "<h1 style='color:white'>Sabía que sí querías mi niñaa 😍<br>Te amo — Tambito 💗</h1>";
+}
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="corazon";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.bottom="-20px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},300);
+</script>
+
+</body>
+</html>
